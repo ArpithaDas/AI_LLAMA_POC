@@ -1,0 +1,104 @@
+INFO     | 2025-01-08 05:42:51 | autotrain.app.ui_routes:handle_form:656 - Task: lm_training
+INFO     | 2025-01-08 05:42:51 | autotrain.app.ui_routes:handle_form:657 - Column mapping: {'text': 'text'}
+
+Saving the dataset (0/1 shards):   0%|          | 0/39 [00:00<?, ? examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 39/39 [00:00<00:00, 15449.36 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 39/39 [00:00<00:00, 14510.59 examples/s]
+
+Saving the dataset (0/1 shards):   0%|          | 0/39 [00:00<?, ? examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 39/39 [00:00<00:00, 20658.99 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 39/39 [00:00<00:00, 19349.17 examples/s]
+INFO     | 2025-01-08 05:42:51 | autotrain.backends.local:create:20 - Starting local training...
+INFO     | 2025-01-08 05:42:51 | autotrain.commands:launch_command:514 - ['accelerate', 'launch', '--num_machines', '1', '--num_processes', '1', '--mixed_precision', 'fp16', '-m', 'autotrain.trainers.clm', '--training_config', 'autotrain-foh8b-eu4pn/training_params.json']
+INFO     | 2025-01-08 05:42:51 | autotrain.commands:launch_command:515 - {'model': 'meta-llama/Llama-3.2-3B-Instruct', 'project_name': 'autotrain-foh8b-eu4pn', 'data_path': 'autotrain-foh8b-eu4pn/autotrain-data', 'train_split': 'train', 'valid_split': None, 'add_eos_token': True, 'block_size': 1024, 'model_max_length': 2048, 'padding': 'right', 'trainer': 'sft', 'use_flash_attention_2': False, 'log': 'tensorboard', 'disable_gradient_checkpointing': False, 'logging_steps': -1, 'eval_strategy': 'epoch', 'save_total_limit': 1, 'auto_find_batch_size': False, 'mixed_precision': 'fp16', 'lr': 3e-05, 'epochs': 2, 'batch_size': 2, 'warmup_ratio': 0.1, 'gradient_accumulation': 4, 'optimizer': 'adamw_torch', 'scheduler': 'linear', 'weight_decay': 0.0, 'max_grad_norm': 1.0, 'seed': 42, 'chat_template': 'none', 'quantization': 'int4', 'target_modules': 'all-linear', 'merge_adapter': False, 'peft': True, 'lora_r': 16, 'lora_alpha': 32, 'lora_dropout': 0.05, 'model_ref': None, 'dpo_beta': 0.1, 'max_prompt_length': 128, 'max_completion_length': None, 'prompt_text_column': 'autotrain_prompt', 'text_column': 'autotrain_text', 'rejected_text_column': 'autotrain_rejected_text', 'push_to_hub': True, 'username': 'ArpithaSDas', 'token': '*****', 'unsloth': False, 'distributed_backend': 'ddp'}
+INFO     | 2025-01-08 05:42:51 | autotrain.backends.local:create:25 - Training PID: 68
+INFO:     10.16.24.150:6770 - "POST /ui/create_project HTTP/1.1" 200 OK
+INFO:     10.16.9.166:34720 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+INFO     | 2025-01-08 05:42:59 | autotrain.trainers.clm.train_clm_sft:train:11 - Starting SFT training...
+INFO     | 2025-01-08 05:42:59 | autotrain.trainers.clm.utils:process_input_data:487 - loading dataset from disk
+INFO     | 2025-01-08 05:42:59 | autotrain.trainers.clm.utils:process_input_data:550 - Train data: Dataset({
+    features: ['autotrain_text'],
+    num_rows: 39
+})
+INFO     | 2025-01-08 05:42:59 | autotrain.trainers.clm.utils:process_input_data:551 - Valid data: None
+INFO:     10.16.39.228:36423 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+INFO:     10.16.24.150:51776 - "GET /ui/accelerators HTTP/1.1" 200 OK
+INFO     | 2025-01-08 05:43:01 | autotrain.trainers.clm.utils:configure_logging_steps:671 - configuring logging steps
+INFO     | 2025-01-08 05:43:01 | autotrain.trainers.clm.utils:configure_logging_steps:684 - Logging steps: 3
+INFO     | 2025-01-08 05:43:01 | autotrain.trainers.clm.utils:configure_training_args:723 - configuring training args
+INFO     | 2025-01-08 05:43:01 | autotrain.trainers.clm.utils:configure_block_size:801 - Using block size 1024
+INFO     | 2025-01-08 05:43:01 | autotrain.trainers.clm.utils:get_model:877 - Can use unsloth: False
+WARNING  | 2025-01-08 05:43:01 | autotrain.trainers.clm.utils:get_model:919 - Unsloth not available, continuing without it...
+INFO     | 2025-01-08 05:43:01 | autotrain.trainers.clm.utils:get_model:921 - loading model config...
+INFO     | 2025-01-08 05:43:01 | autotrain.trainers.clm.utils:get_model:929 - loading model...
+`low_cpu_mem_usage` was None, now default to True since model is quantized.
+
+Downloading shards:   0%|          | 0/2 [00:00<?, ?it/s]INFO:     10.16.39.228:37539 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+INFO:     10.16.24.150:44921 - "GET /ui/accelerators HTTP/1.1" 200 OK
+INFO:     10.16.24.150:11085 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+INFO:     10.16.24.150:32701 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+INFO:     10.16.9.166:60203 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+INFO:     10.16.24.150:21069 - "GET /ui/accelerators HTTP/1.1" 200 OK
+
+Downloading shards:  50%|█████     | 1/2 [00:22<00:22, 22.81s/it]INFO:     10.16.30.109:5263 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+INFO:     10.16.24.150:37554 - "GET /ui/accelerators HTTP/1.1" 200 OK
+INFO:     10.16.30.109:53552 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+
+Downloading shards: 100%|██████████| 2/2 [00:32<00:00, 14.82s/it]
+Downloading shards: 100%|██████████| 2/2 [00:32<00:00, 16.02s/it]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]INFO:     10.16.30.109:50424 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+INFO:     10.16.30.109:29643 - "GET /ui/accelerators HTTP/1.1" 200 OK
+INFO:     10.16.24.150:20853 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+
+Loading checkpoint shards:  50%|█████     | 1/2 [00:07<00:07,  7.91s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:09<00:00,  4.48s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:09<00:00,  4.99s/it]
+INFO     | 2025-01-08 05:43:44 | autotrain.trainers.clm.utils:get_model:960 - model dtype: torch.float16
+INFO     | 2025-01-08 05:43:44 | autotrain.trainers.clm.train_clm_sft:train:39 - creating trainer
+INFO:     10.16.30.109:3236 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 2 examples [00:00, 174.21 examples/s]
+[2025-01-08 05:43:45,968] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /app/.triton/autotune: No such file or directory
+INFO     | 2025-01-08 05:43:47 | autotrain.trainers.common:on_train_begin:386 - Starting to train...
+
+  0%|          | 0/2 [00:00<?, ?it/s]/app/env/lib/python3.10/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]
+INFO:     10.16.24.150:15605 - "GET /ui/accelerators HTTP/1.1" 200 OK
+INFO:     10.16.39.228:2611 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+
+ 50%|█████     | 1/2 [00:03<00:03,  3.78s/it]
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+
+
+events.out.tfevents.1736315027.r-vcnrtechnologies-llama-poc-z4lms8vf-7869c-xi0kq.74.0:   0%|          | 0.00/6.19k [00:00<?, ?B/s]
+events.out.tfevents.1736315027.r-vcnrtechnologies-llama-poc-z4lms8vf-7869c-xi0kq.74.0: 100%|██████████| 6.19k/6.19k [00:00<00:00, 84.8kB/s]
+
+
+100%|██████████| 1/1 [00:00<00:00,  4.79it/s]
+100%|██████████| 1/1 [00:00<00:00,  4.78it/s]
+INFO:     10.16.24.150:54181 - "GET /ui/is_model_training HTTP/1.1" 200 OK
+
+100%|██████████| 2/2 [00:07<00:00,  3.98s/it]INFO     | 2025-01-08 05:43:55 | autotrain.trainers.common:on_log:367 - {'train_runtime': 7.9179, 'train_samples_per_second': 0.505, 'train_steps_per_second': 0.253, 'train_loss': 1.641782283782959, 'epoch': 2.0}
+
+                                             
+{'train_runtime': 7.9179, 'train_samples_per_second': 0.505, 'train_steps_per_second': 0.253, 'train_loss': 1.641782283782959, 'epoch': 2.0}
+
+100%|██████████| 2/2 [00:07<00:00,  3.98s/it]
+100%|██████████| 2/2 [00:07<00:00,  3.96s/it]
+INFO     | 2025-01-08 05:43:55 | autotrain.trainers.clm.utils:post_training_steps:416 - Finished training, saving model...
+INFO     | 2025-01-08 05:43:55 | autotrain.trainers.clm.utils:post_training_steps:449 - Pushing model to hub...
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+ 25%|██▌       | 1/4 [00:00<00:01,  1.61it/s]
+ 50%|█████     | 2/4 [00:00<00:00,  2.68it/s]
+ 75%|███████▌  | 3/4 [00:01<00:00,  2.41it/s]
+100%|██████████| 4/4 [00:01<00:00,  3.09it/s]
+100%|██████████| 4/4 [00:01<00:00,  2.72it/s]
+INFO     | 2025-01-08 05:43:58 | autotrain.trainers.common:pause_space:156 - Pausing space...

@@ -1,0 +1,47 @@
+suolyer/pile_openwebtext2
+meta-llama-3.2 3B Instruct
+
+Parameters:
+
+{
+  "auto_find_batch_size": "true",
+  "chat_template": "none",
+  "disable_gradient_checkpointing": "true",
+  "distributed_backend": "ddp",
+  "eval_strategy": "no",
+  "merge_adapter": "false",
+  "mixed_precision": "fp16",
+  "optimizer": "adamw_torch",
+  "peft": "true",
+  "padding": "right",
+  "quantization": "none",
+  "scheduler": "cosine",
+  "unsloth": "false",
+  "use_flash_attention_2": "true",
+  "batch_size": "8",
+  "block_size": "1024",
+  "epochs": "2",
+  "gradient_accumulation": "2",
+  "lr": "0.0001",
+  "logging_steps": "500",
+  "lora_alpha": "16",
+  "lora_dropout": "0.03",
+  "lora_r": "8",
+  "max_grad_norm": "1",
+  "model_max_length": "2048",
+  "save_total_limit": "1",
+  "seed": "42",
+  "warmup_ratio": "0.05",
+  "weight_decay": "0.01",
+  "target_modules": "all-linear"
+}
+
+Issue: Memory error need bigger GPU
+
+Issue 2:
+  File "/app/env/lib/python3.10/site-packages/accelerate/commands/launch.py", line 763, in simple_launcher
+    raise subprocess.CalledProcessError(returncode=process.returncode, cmd=cmd)
+subprocess.CalledProcessError: Command '['/app/env/bin/python', '-m', 'autotrain.trainers.clm', '--training_config', 'autotrain-0afv7-kwtrr/training_params.json', '--mixed_precision', 'fp16', '-m', 'autotrain.trainers.clm', '--training_config', 'autotrain-ppgma-ywfj8/training_params.json', '--mixed_precision', 'fp16', '-m', 'autotrain.trainers.clm', '--training_config', 'autotrain-b3dqq-oxdcc/training_params.json', '--mixed_precision', 'fp16', '-m', 'autotrain.trainers.clm', '--training_config', 'autotrain-b3dqq-oxdcc/training_params.json', '--mixed_precision', 'fp16', '-m', 'autotrain.trainers.clm', '--training_config', 'autotrain-uiych-gft4s/training_params.json']' returned non-zero exit status 2.
+INFO     | 2025-01-07 12:09:37 | autotrain.app.utils:get_running_jobs:40 - Killing PID: 465
+INFO     | 2025-01-07 12:09:37 | autotrain.app.utils:kill_process_by_pid:90 - Sent SIGTERM to process with PID 465
+----> training_params.json 
